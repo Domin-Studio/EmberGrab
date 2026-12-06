@@ -206,6 +206,12 @@ impl App {
                 self.jobs = jobs;
                 self.set_settings_local(*settings);
                 if let Some(text) = self.startup_links.take() {
+                    // Don't let whatever is on the clipboard replace these links.
+                    if let Ok(t) = arboard::Clipboard::new().and_then(|mut c| c.get_text()) {
+                        self.clipboard_last = t;
+                    }
+                    self.url_input = text.clone();
+                    self.last_submitted = text.trim().to_string();
                     self.analyse_text(ctx, &text);
                 }
                 if interrupted > 0 {
@@ -606,25 +612,38 @@ impl App {
         selected_rect
     }
 
-    fn footer(&self, ui: &mut egui::Ui) {
-        ui.horizontal_centered(|ui| {
-            let text = format!("EmberGrab {}", env!("CARGO_PKG_VERSION"));
-            let g1 = ui
-                .painter()
-                .layout_no_wrap(text.clone(), egui::FontId::proportional(14.0), TEXT_MUTED);
-            let link = "github.com/Domin-Studio/EmberGrab";
-            let g2 = ui
-                .painter()
-                .layout_no_wrap(link.into(), egui::FontId::proportional(14.0), TEXT_MUTED);
-            let total = g1.size().x + g2.size().x + 30.0;
-            ui.add_space(((ui.available_width() - total) / 2.0).max(0.0));
-            ui.label(RichText::new(text).size(14.0).color(TEXT_MUTED));
-            ui.label(RichText::new("|").size(14.0).color(theme::TEXT_FAINT));
-            ui.hyperlink_to(
-                RichText::new(link).size(14.0).color(TEXT_MUTED),
+    /// Version and project link, centred (both ways) in the strip under the panel.
+    fn footer(&self, ui: &mut egui::Ui, strip: egui::Rect) {
+        let font = egui::FontId::proportional(13.5);
+        let version = format!("EmberGrab {}", env!("CARGO_PKG_VERSION"));
+        let link = "github.com/Domin-Studio/EmberGrab";
+        let sep = "  |  ";
+        let p = ui.painter();
+        let g1 = p.layout_no_wrap(version, font.clone(), TEXT_MUTED);
+        let g2 = p.layout_no_wrap(sep.into(), font.clone(), theme::TEXT_FAINT);
+        let g3 = p.layout_no_wrap(link.into(), font, TEXT_MUTED);
+        let total = g1.size().x + g2.size().x + g3.size().x;
+        let h = g1.size().y;
+        let mut x = strip.center().x - total / 2.0;
+        let y = strip.center().y - h / 2.0;
+        let (w1, w2) = (g1.size().x, g2.size().x);
+        p.galley(egui::pos2(x, y), g1, TEXT_MUTED);
+        x += w1;
+        p.galley(egui::pos2(x, y), g2, theme::TEXT_FAINT);
+        x += w2;
+        let link_rect = egui::Rect::from_min_size(egui::pos2(x, y), g3.size());
+        let resp = ui
+            .interact(link_rect, ui.scope_id().with("footer-link"), Sense::click())
+            .on_hover_cursor(egui::CursorIcon::PointingHand)
+            .on_hover_text("https://github.com/Domin-Studio/EmberGrab");
+        let color = if resp.hovered() { theme::ORANGE } else { TEXT_MUTED };
+        ui.painter()
+            .galley_with_override_text_color(link_rect.min, g3, color);
+        if resp.clicked() {
+            ui.ctx().open_url(egui::OpenUrl::new_tab(
                 "https://github.com/Domin-Studio/EmberGrab",
-            );
-        });
+            ));
+        }
     }
 
     /// The text in the link field was changed (typed or pasted).
@@ -666,6 +685,19 @@ impl App {
         }
         self.clipboard_last = text.clone();
         let (found, _) = embergrab_core::url_policy::extract_urls(&text);
+        // Only react to links EmberGrab knows how to download (supported sites and
+        // direct media), so ordinary copied web pages are never contacted.
+        let found: Vec<String> = found
+            .into_iter()
+            .filter(|u| {
+                url::Url::parse(u).is_ok_and(|u| {
+                    !matches!(
+                        embergrab_core::sources::identify(&u),
+                        embergrab_core::sources::SourceMatch::Generic
+                    )
+                })
+            })
+            .collect();
         if found.is_empty() || self.cards.iter().any(|c| found.contains(&c.input)) {
             return;
         }
@@ -847,14 +879,14 @@ impl eframe::App for App {
                 left: 12,
                 right: 12,
                 top: 14,
-                bottom: 4,
+                bottom: 0,
             }))
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 self.header(ui);
                 ui.add_space(14.0);
                 let tab_rect = self.tabs(ui);
-                let footer_h = 34.0;
+                let footer_h = 38.0;
                 let panel_h = (ui.available_height() - footer_h).max(200.0);
                 let (panel_rect, _) =
                     ui.allocate_exact_size(Vec2::new(ui.available_width(), panel_h), Sense::hover());
@@ -895,9 +927,12 @@ impl eframe::App for App {
                         }
                     },
                 );
-                let (footer, _) =
-                    ui.allocate_exact_size(Vec2::new(ui.available_width(), footer_h), Sense::hover());
-                ui.scope_builder(egui::UiBuilder::new().max_rect(footer), |ui| self.footer(ui));
+                // Measured from the panel itself, so the panel content can't shift it.
+                let footer = egui::Rect::from_min_max(
+                    egui::pos2(panel_rect.left(), panel_rect.bottom()),
+                    egui::pos2(panel_rect.right(), panel_rect.bottom() + footer_h),
+                );
+                self.footer(ui, footer);
             });
 
         self.convert_dialog(&ctx);

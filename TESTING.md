@@ -14,12 +14,24 @@ cargo test --workspace
 
 Fixtures live in `crates/embergrab-core/tests/fixtures/` (yt-dlp JSON written from yt-dlp's documented output format). The tests never contact real websites and never download real media.
 
+## Live tests (opt-in)
+
+`crates/embergrab-engine/tests/live_sites.rs` checks real websites through the public `Engine` API. It's ignored by default and never runs in CI:
+
+```powershell
+cargo test -p embergrab-engine --test live_sites -- --ignored --nocapture
+```
+
+- `live_sites` installs yt-dlp and Deno with EmberGrab's own installer, then downloads a YouTube video (smallest quality, MKV), YouTube audio (MP3) and an Internet Archive video. All of these are Blender open movies (CC BY).
+- `live_playlists` checks a video link inside a playlist: the playlist is offered, a private playlist gets a clear message, and a Mix becomes the public Mix whose first two items download into a numbered playlist folder.
+
+Everything goes to `test-output/live/` (git-ignored), or to `$EMBERGRAB_LIVE_DIR`. Record the results in the verification log in [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md).
+
 ## Manual testing
 
-These still need to be checked by hand, and they're why every site is *Experimental* (see [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md)):
+These still need to be checked by hand, and they're why most sites are still *Experimental* (see [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md)):
 
-- Live analysis and download through yt-dlp for each built-in site, with openly licensed content.
-- The first-run component installer against the live GitHub releases.
+- Live analysis and download for the remaining built-in sites, with openly licensed content.
 - UI flows: clipboard pick-up, playlist item selection, pause/resume/cancel from the table, convert dialog, history filters.
 
 When you verify a site, note the date, the yt-dlp version and what you tested in [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md).

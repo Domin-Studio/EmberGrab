@@ -15,6 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 embergrab-core.workspace = true
+url.workspace = true
 embergrab-engine.workspace = true
 tracing.workspace = true
 eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "accesskit", "clipboard", "links"] }

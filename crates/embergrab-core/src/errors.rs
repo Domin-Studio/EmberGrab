@@ -43,7 +43,9 @@ impl ErrorKind {
             InvalidUrl => "That link isn't valid.",
             Unsupported => "This website or link type isn't supported.",
             Unavailable => "This media is unavailable — it may have been deleted or the link is wrong.",
-            Private => "This media is private. EmberGrab can only download publicly available media.",
+            Private => {
+                "This video or playlist is private (or was deleted). EmberGrab can only download public or unlisted media."
+            }
             LoginRequired => {
                 "This media requires signing in. EmberGrab only downloads media that is publicly accessible."
             }
@@ -184,6 +186,8 @@ fn classify_text(t: &str) -> ErrorKind {
         "private video",
         "this video is private",
         "is private",
+        // YouTube's answer for private (or deleted) playlists without a login.
+        "the playlist does not exist",
         "private account",
     ]) {
         Private
@@ -335,6 +339,10 @@ mod tests {
         );
         assert_eq!(
             k("ERROR: [youtube] abc: Private video. Sign in if you've been granted access"),
+            ErrorKind::Private,
+        );
+        assert_eq!(
+            k("ERROR: [youtube:tab] PLabc: YouTube said: The playlist does not exist."),
             ErrorKind::Private
         );
         assert_eq!(

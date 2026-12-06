@@ -79,11 +79,11 @@ pub static SOURCES: &[SourceDef] = &[
         "YouTube",
         VideoSharing,
         ["youtube.com", "youtu.be", "youtube-nocookie.com"],
-        Experimental,
+        Partial,
         pl = true,
         subs = true,
         js = true,
-        "Public videos, Shorts and playlists. Private, members-only and age-restricted videos are not supported."
+        "Public videos, Shorts, playlists and public Mixes. Verified: single video, audio to MP3, playlist items. Private playlists, personal \"My Mix\", members-only and age-restricted videos are not supported."
     ),
     src!(
         "vimeo",
@@ -94,7 +94,7 @@ pub static SOURCES: &[SourceDef] = &[
         pl = true,
         subs = true,
         js = false,
-        "Public videos and showcases. Password-protected and paid videos are not supported."
+        "Vimeo currently requires a logged-in account for most videos (yt-dlp, December 2026), which EmberGrab does not support. Password-protected and paid videos are not supported either."
     ),
     src!(
         "dailymotion",
@@ -251,11 +251,11 @@ pub static SOURCES: &[SourceDef] = &[
         "Internet Archive",
         Archive,
         ["archive.org"],
-        Experimental,
+        Partial,
         pl = true,
         subs = false,
         js = false,
-        "Public items. Ideal for public-domain and Creative Commons media."
+        "Public items. Verified: single video download. Ideal for public-domain and Creative Commons media."
     ),
     src!(
         "streamable",
@@ -396,14 +396,26 @@ pub fn playlist_of_video(url: &Url) -> Option<String> {
         return None;
     }
     let list = url.query_pairs().find(|(k, _)| k == "list")?.1;
-    // Mixes ("RD…") are endless auto-generated lists; don't offer them.
-    if list.starts_with("RD")
-        || list.is_empty()
+    if list.is_empty()
+        || list.len() > 64
         || !list
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
     {
         return None;
+    }
+    // Mixes ("RD…") only exist relative to a video, so keep the watch form
+    // (minus extras like `start_radio`/`index`). yt-dlp returns a finite list.
+    if list.starts_with("RD") {
+        let v = youtube_id(url)?;
+        // "RDMM…" is the viewer's personal My Mix, which needs their account.
+        // Offer the public Mix for this video instead.
+        let list = if list.starts_with("RDMM") {
+            format!("RD{v}")
+        } else {
+            list.to_string()
+        };
+        return Some(format!("https://www.youtube.com/watch?v={v}&list={list}"));
     }
     Some(format!("https://www.youtube.com/playlist?list={list}"))
 }
@@ -543,10 +555,17 @@ mod tests {
             playlist_of_video(&u("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLabc_-1")).as_deref(),
             Some("https://www.youtube.com/playlist?list=PLabc_-1")
         );
+        // Mixes keep the watch form, extras are dropped, and the personal
+        // "My Mix" (RDMM) becomes the public Mix for the video.
         assert_eq!(
             playlist_of_video(&u(
-                "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ"
-            )),
+                "https://www.youtube.com/watch?v=IzvlNuKSgwA&list=RDMMIzvlNuKSgwA&start_radio=1"
+            ))
+            .as_deref(),
+            Some("https://www.youtube.com/watch?v=IzvlNuKSgwA&list=RDIzvlNuKSgwA")
+        );
+        assert_eq!(
+            playlist_of_video(&u("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=bad%22list")),
             None
         );
         assert!(is_playlist_url(&u("https://soundcloud.com/artist/sets/album")));

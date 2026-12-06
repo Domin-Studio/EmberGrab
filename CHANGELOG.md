@@ -11,7 +11,7 @@ First development version. Not released yet.
 - Format planner that picks exact streams and shows the file type, estimated size and whether the result is lossless or needs a re-encode, before downloading.
 - Video (MP4, MKV, WebM, MOV, AVI), video-without-sound and audio (MP3, M4A, AAC, Opus, FLAC, WAV, original) output.
 - Subtitles (uploaded or auto-generated) as SRT/VTT/ASS files or embedded into the video.
-- Playlists with item selection, and batch analysis of several links at once.
+- Playlists with item selection, and batch analysis of several links at once. A video opened from a playlist or YouTube Mix offers the whole list. The personal "My Mix" becomes the public Mix for that video, Mixes are capped at 50 items, and private playlists get a clear message.
 - Download manager: queue, pause/resume, cancel, retry with back-off, reorder, parallel downloads and a global speed limit.
 - Native HTTP downloader with range resume, validation of the remote file (`If-Range`), reconnects and size checks.
 - Recovery of interrupted downloads after a restart; FFprobe validation of every finished file.
@@ -20,3 +20,7 @@ First development version. Not released yet.
 - Built-in support for direct links and 18 sites (Experimental), plus a generic extractor.
 - Component installer for yt-dlp, FFmpeg and Deno from official GitHub releases with SHA-256 verification.
 - SSRF protection, safe process launching and safe file naming (see SECURITY.md).
+- Opt-in live test suite. YouTube and the Internet Archive are verified (Partial).
+
+### Security
+- Updated `zip` to 9.9 and `rusqlite` to 0.43 (bundled SQLite) to fix RUSTSEC advisories found by `cargo audit`.

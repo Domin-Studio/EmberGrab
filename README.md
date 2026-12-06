@@ -21,7 +21,7 @@
 - **Video or audio.** MP4, MKV, WebM, MOV, AVI — or MP3, M4A, AAC, Opus, FLAC, WAV, or the original audio stream.
 - **Knows what you'll get before it starts.** EmberGrab plans the exact streams, shows the file type and size, and labels every choice as *No quality loss* or *Will re-encode*. It copies streams whenever it can and only converts when the format you picked requires it.
 - **Subtitles.** Uploaded or auto-generated, as SRT/VTT/ASS files, embedded into the video, or both.
-- **Playlists and batches.** Pick the items you want from a playlist, or paste several links at once.
+- **Playlists and batches.** Paste a video that's part of a playlist or YouTube Mix and click *Whole playlist*, then pick the items you want. Each playlist gets its own numbered folder. You can also paste several links at once.
 - **A real download manager.** Queue, pause, resume, cancel, retry (automatic with back-off), reorder, speed limit and parallel downloads.
 - **Reliable recovery.** Interrupted downloads resume from where they stopped (HTTP range resume with validation), survive app restarts, and every finished file is checked with FFprobe before it is moved into place.
 - **Convert files you already have** — right-click a finished download, or drop a media file on the window.
@@ -32,7 +32,7 @@
 
 EmberGrab has built-in support for direct media links and for YouTube, Vimeo, Dailymotion, Rumble, Bilibili, TikTok, Instagram, Facebook, X, Reddit, Pinterest, Tumblr, Twitch, SoundCloud, Bandcamp, Internet Archive, Streamable and PeerTube (Framatube). Other sites are tried with a generic extractor.
 
-**Only direct media links are marked _Tested_ so far.** Every site above is currently _Experimental_: recognised and handled, but not yet verified end-to-end by EmberGrab. The app shows this level next to every link. See [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md) for the details and what each level means.
+**Verified so far:** direct media links (_Tested_), plus **YouTube** (videos, audio, playlists and Mixes) and the **Internet Archive** (_Partial_), last checked on 2026-12-06. All other sites are _Experimental_: recognised and handled, but not yet verified by EmberGrab. Vimeo currently needs an account, so it doesn't work. The app shows the level next to every link, and [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md) has the details and the verification log.
 
 EmberGrab does **not** bypass DRM, paywalls, logins or any other access control. Only download media you have the right to download.
 

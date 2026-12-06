@@ -346,10 +346,24 @@ fn common_args(env: &EngineEnv<'_>, args: &mut Vec<String>) {
 }
 
 /// `yt-dlp -J` arguments for analysing a URL.
+/// Most entries read from one playlist.
+pub const MAX_PLAYLIST_ITEMS: usize = 500;
+/// Most entries read from an auto-generated YouTube Mix.
+pub const MAX_MIX_ITEMS: usize = 50;
+
 pub fn analysis_args(url: &str, env: &EngineEnv<'_>, single_item: bool) -> Vec<String> {
     let mut a = vec!["-J".to_string(), "--flat-playlist".to_string()];
     if single_item {
         a.push("--no-playlist".into());
+    } else {
+        // Safety net for huge channels; YouTube Mixes are practically endless.
+        let cap = if url.contains("list=RD") {
+            MAX_MIX_ITEMS
+        } else {
+            MAX_PLAYLIST_ITEMS
+        };
+        a.push("--playlist-end".into());
+        a.push(cap.to_string());
     }
     common_args(env, &mut a);
     a.push("--".into());

@@ -24,6 +24,7 @@ enum BannerAction {
     Retry,
     ChoosePlaylist,
     CancelInstall,
+    OpenPlaylist(String),
 }
 
 impl App {
@@ -142,6 +143,14 @@ impl App {
                             d.push(format_duration(dur));
                         }
                         detail = Some(d.join(" · "));
+                        if let Some(pl) = &r.playlist_hint {
+                            let label = if pl.contains("list=RD") {
+                                "Whole Mix"
+                            } else {
+                                "Whole playlist"
+                            };
+                            right = Some((BannerAction::OpenPlaylist(pl.clone()), label.into()));
+                        }
                         m.title.clone()
                     }
                     Analysis::Playlist(p) => {
@@ -240,6 +249,7 @@ impl App {
                 self.install_queue.clear();
                 self.send(Command::CancelInstall);
             }
+            BannerAction::OpenPlaylist(url) => self.open_playlist(url),
         }
     }
 
@@ -500,15 +510,20 @@ impl App {
         }
         card.state = state;
         if let Some(url) = open_playlist {
-            self.url_input = url.clone();
-            self.last_submitted = url.clone();
-            for c in self.cards.drain(..) {
-                if matches!(c.state, CardState::Analysing) {
-                    self.engine.send(Command::CancelAnalysis { req: c.req });
-                }
-            }
-            self.start_analysis(url, false);
+            self.open_playlist(url);
         }
+    }
+
+    /// Switches the current result to the whole playlist the video belongs to.
+    pub fn open_playlist(&mut self, url: String) {
+        self.url_input = url.clone();
+        self.last_submitted = url.clone();
+        for c in self.cards.drain(..) {
+            if matches!(c.state, CardState::Analysing) {
+                self.engine.send(Command::CancelAnalysis { req: c.req });
+            }
+        }
+        self.start_analysis(url, false);
     }
 
     // ------------------------------------------------------------------

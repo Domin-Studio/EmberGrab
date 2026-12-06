@@ -421,7 +421,7 @@ fn extract_entries(zip_path: &Path, wanted: &[(&str, &str)], out_dir: &Path) -> 
     for (suffix, out_name) in wanted {
         let idx = (0..archive.len())
             .find(|i| {
-                archive.name_for_index(*i).is_some_and(|n| {
+                archive.name_for_index(*i).and_then(|r| r.ok()).is_some_and(|n| {
                     let n = n.replace('\\', "/");
                     n == *suffix || n.ends_with(&format!("/{suffix}"))
                 })
