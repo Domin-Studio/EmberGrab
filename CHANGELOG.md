@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to EmberGrab are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased] — 0.1.0
+
+First development version. Not released yet.
+
+### Added
+- Desktop app with a classic one-screen grabber layout: status banner, link field with clipboard pick-up, Format and Quality dropdowns, a download button, a current-downloads table and actions for the selected download. Tabs for Downloads, History, Settings and About.
+- Format planner that picks exact streams and shows the file type, estimated size and whether the result is lossless or needs a re-encode, before downloading.
+- Video (MP4, MKV, WebM, MOV, AVI), video-without-sound and audio (MP3, M4A, AAC, Opus, FLAC, WAV, original) output.
+- Subtitles (uploaded or auto-generated) as SRT/VTT/ASS files or embedded into the video.
+- Playlists with item selection, and batch analysis of several links at once.
+- Download manager: queue, pause/resume, cancel, retry with back-off, reorder, parallel downloads and a global speed limit.
+- Native HTTP downloader with range resume, validation of the remote file (`If-Range`), reconnects and size checks.
+- Recovery of interrupted downloads after a restart; FFprobe validation of every finished file.
+- Conversion of existing files (stream copy where possible).
+- History with search, a source filter and date filters, plus duplicate warnings.
+- Built-in support for direct links and 18 sites (Experimental), plus a generic extractor.
+- Component installer for yt-dlp, FFmpeg and Deno from official GitHub releases with SHA-256 verification.
+- SSRF protection, safe process launching and safe file naming (see SECURITY.md).

@@ -47,6 +47,8 @@ pub struct Settings {
     pub resume_on_startup: bool,
     /// Warn when a URL was already downloaded.
     pub warn_duplicates: bool,
+    /// Pick up links copied to the clipboard while EmberGrab is in focus.
+    pub watch_clipboard: bool,
 }
 
 impl Default for Settings {
@@ -75,6 +77,7 @@ impl Default for Settings {
             check_component_updates: false,
             resume_on_startup: false,
             warn_duplicates: true,
+            watch_clipboard: true,
         }
     }
 }

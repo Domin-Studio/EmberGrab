@@ -1,0 +1,30 @@
+[package]
+name = "embergrab"
+description = "EmberGrab — modern media downloader (desktop app)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "embergrab"
+path = "src/main.rs"
+
+[dependencies]
+embergrab-core.workspace = true
+embergrab-engine.workspace = true
+tracing.workspace = true
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "accesskit", "clipboard", "links"] }
+egui_extras = { version = "0.38", default-features = false, features = ["svg"] }
+egui-phosphor = { version = "0.15", features = ["regular", "fill"] }
+arboard = { version = "3", default-features = false }
+rfd = { version = "0.15", default-features = false }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "std"] }
+tracing-appender = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[lints]
+workspace = true

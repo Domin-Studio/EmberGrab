@@ -94,14 +94,14 @@ pub async fn serve(state: ServerState) -> String {
                             .strip_prefix("bytes=")
                             .and_then(|x| x.split('-').next())
                             .and_then(|x| x.parse::<usize>().ok())
-                        {
-                            if s >= total {
-                                status = 416;
-                            } else {
-                                start = s;
-                                status = 206;
-                            }
+                    {
+                        if s >= total {
+                            status = 416;
+                        } else {
+                            start = s;
+                            status = 206;
                         }
+                    }
                 }
                 st.log
                     .lock()
