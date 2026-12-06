@@ -1,0 +1,101 @@
+//! Application directories. Everything EmberGrab stores lives under the user's
+//! local profile; nothing is written next to the executable.
+
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone)]
+pub struct AppPaths {
+    /// Settings (roaming config dir).
+    pub config_dir: PathBuf,
+    /// Database, managed tools, caches, logs (local data dir).
+    pub data_dir: PathBuf,
+    pub tools_dir: PathBuf,
+    pub cache_dir: PathBuf,
+    pub thumb_cache_dir: PathBuf,
+    pub logs_dir: PathBuf,
+    pub db_path: PathBuf,
+    pub settings_path: PathBuf,
+    /// The user's Downloads folder (default parent for media folders).
+    pub downloads_dir: PathBuf,
+}
+
+impl AppPaths {
+    /// Resolves the standard per-user directories.
+    pub fn standard() -> std::io::Result<Self> {
+        let proj = directories::ProjectDirs::from("com", "Domin-Studio", "EmberGrab")
+            .ok_or_else(|| std::io::Error::other("could not determine the user profile directory"))?;
+        let downloads = directories::UserDirs::new()
+            .and_then(|u| u.download_dir().map(Path::to_path_buf))
+            .unwrap_or_else(|| proj.data_local_dir().join("Downloads"));
+        Ok(Self::with_roots(
+            proj.config_dir(),
+            proj.data_local_dir(),
+            &downloads,
+        ))
+    }
+
+    /// Paths under explicit roots (used by tests and portable setups).
+    pub fn with_roots(config_dir: &Path, data_dir: &Path, downloads_dir: &Path) -> Self {
+        Self {
+            config_dir: config_dir.to_path_buf(),
+            data_dir: data_dir.to_path_buf(),
+            tools_dir: data_dir.join("tools"),
+            cache_dir: data_dir.join("cache"),
+            thumb_cache_dir: data_dir.join("cache").join("thumbnails"),
+            logs_dir: data_dir.join("logs"),
+            db_path: data_dir.join("embergrab.sqlite3"),
+            settings_path: config_dir.join("settings.json"),
+            downloads_dir: downloads_dir.to_path_buf(),
+        }
+    }
+
+    pub fn create_all(&self) -> std::io::Result<()> {
+        for d in [
+            &self.config_dir,
+            &self.data_dir,
+            &self.tools_dir,
+            &self.cache_dir,
+            &self.thumb_cache_dir,
+            &self.logs_dir,
+        ] {
+            std::fs::create_dir_all(d)?;
+        }
+        Ok(())
+    }
+
+    /// Default media folders: `Downloads\EmberGrab\{Videos,Audio,Playlists}`.
+    pub fn default_media_dirs(&self) -> (PathBuf, PathBuf, PathBuf) {
+        let root = self.downloads_dir.join("EmberGrab");
+        (root.join("Videos"), root.join("Audio"), root.join("Playlists"))
+    }
+}
+
+/// Name of the hidden per-folder directory holding in-progress downloads.
+pub const TEMP_DIR_NAME: &str = ".embergrab-tmp";
+
+/// Temporary working directory for a job: on the same volume as its destination
+/// so finishing is an instant rename, never a copy.
+pub fn job_temp_dir(output_dir: &Path, job_id: i64) -> PathBuf {
+    output_dir.join(TEMP_DIR_NAME).join(job_id.to_string())
+}
+
+/// Marks a directory hidden in Explorer (best effort, Windows only).
+pub fn hide_dir(path: &Path) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::OsStrExt;
+        use windows_sys::Win32::Storage::FileSystem::{
+            FILE_ATTRIBUTE_HIDDEN, GetFileAttributesW, INVALID_FILE_ATTRIBUTES, SetFileAttributesW,
+        };
+        let wide: Vec<u16> = path.as_os_str().encode_wide().chain(std::iter::once(0)).collect();
+        // SAFETY: `wide` is a valid NUL-terminated UTF-16 string that outlives both calls.
+        unsafe {
+            let attrs = GetFileAttributesW(wide.as_ptr());
+            if attrs != INVALID_FILE_ATTRIBUTES {
+                SetFileAttributesW(wide.as_ptr(), attrs | FILE_ATTRIBUTE_HIDDEN);
+            }
+        }
+    }
+    #[cfg(not(windows))]
+    let _ = path;
+}

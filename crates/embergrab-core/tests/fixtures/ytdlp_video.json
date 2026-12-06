@@ -1,0 +1,47 @@
+{
+  "id": "aqz-KE-bpKQ",
+  "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+  "_type": "video",
+  "webpage_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+  "original_url": "https://youtu.be/aqz-KE-bpKQ",
+  "extractor": "youtube",
+  "extractor_key": "Youtube",
+  "uploader": "Blender",
+  "channel": "Blender",
+  "duration": 635,
+  "upload_date": "20141110",
+  "live_status": "not_live",
+  "is_live": false,
+  "was_live": false,
+  "thumbnail": "https://i.ytimg.com/vi_webp/aqz-KE-bpKQ/maxresdefault.webp",
+  "thumbnails": [
+    {"url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/default.jpg", "width": 120, "height": 90, "preference": -10},
+    {"url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg", "width": 480, "height": 360, "preference": -7},
+    {"url": "https://i.ytimg.com/vi_webp/aqz-KE-bpKQ/maxresdefault.webp", "width": 1920, "height": 1080, "preference": 0},
+    {"url": "file:///C:/evil.jpg", "width": 640}
+  ],
+  "formats": [
+    {"format_id": "sb0", "ext": "mhtml", "vcodec": "none", "acodec": "none", "protocol": "mhtml", "format_note": "storyboard"},
+    {"format_id": "139", "ext": "m4a", "vcodec": "none", "acodec": "mp4a.40.5", "abr": 48.8, "asr": 22050, "audio_channels": 2, "filesize": 3900000, "protocol": "https", "language": "en", "language_preference": -1, "format_note": "low"},
+    {"format_id": "140", "ext": "m4a", "vcodec": "none", "acodec": "mp4a.40.2", "abr": 129.5, "asr": 44100, "audio_channels": 2, "filesize": 10300000, "protocol": "https", "language": "en", "language_preference": -1, "format_note": "medium"},
+    {"format_id": "251", "ext": "webm", "vcodec": "none", "acodec": "opus", "abr": 135.2, "asr": 48000, "audio_channels": 2, "filesize": null, "filesize_approx": 10800000, "protocol": "https", "language": "en", "language_preference": -1, "format_note": "medium"},
+    {"format_id": "18", "ext": "mp4", "vcodec": "avc1.42001E", "acodec": "mp4a.40.2", "width": 640, "height": 360, "fps": 30, "tbr": 500.1, "filesize": 39700000, "protocol": "https", "format_note": "360p"},
+    {"format_id": "136", "ext": "mp4", "vcodec": "avc1.64001F", "acodec": "none", "width": 1280, "height": 720, "fps": 30, "tbr": 1100.0, "vbr": 1100.0, "filesize": 87000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "720p"},
+    {"format_id": "298", "ext": "mp4", "vcodec": "avc1.4d4020", "acodec": "none", "width": 1280, "height": 720, "fps": 60, "tbr": 1700.0, "filesize": 135000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "720p60"},
+    {"format_id": "247", "ext": "webm", "vcodec": "vp9", "acodec": "none", "width": 1280, "height": 720, "fps": 30, "tbr": 900.0, "filesize": 71000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "720p"},
+    {"format_id": "137", "ext": "mp4", "vcodec": "avc1.640028", "acodec": "none", "width": 1920, "height": 1080, "fps": 30, "tbr": 1890.0, "filesize": 150000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "1080p"},
+    {"format_id": "248", "ext": "webm", "vcodec": "vp9", "acodec": "none", "width": 1920, "height": 1080, "fps": 30, "tbr": 1600.0, "filesize": 127000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "1080p"},
+    {"format_id": "399", "ext": "mp4", "vcodec": "av01.0.08M.08", "acodec": "none", "width": 1920, "height": 1080, "fps": 30, "tbr": 1300.0, "filesize": 103000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "1080p"},
+    {"format_id": "400", "ext": "mp4", "vcodec": "av01.0.12M.08", "acodec": "none", "width": 2560, "height": 1440, "fps": 30, "tbr": 4000.0, "filesize": 310000000, "protocol": "https", "has_drm": true, "format_note": "1440p"},
+    {"format_id": "313", "ext": "webm", "vcodec": "vp9", "acodec": "none", "width": 3840, "height": 2160, "fps": 30, "tbr": 17000.0, "filesize": 1350000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "2160p"},
+    {"format_id": "401", "ext": "mp4", "vcodec": "av01.0.12M.08", "acodec": "none", "width": 3840, "height": 2160, "fps": 30, "tbr": 12000.0, "filesize": 950000000, "protocol": "https", "dynamic_range": "SDR", "format_note": "2160p"}
+  ],
+  "subtitles": {
+    "en": [{"ext": "vtt", "url": "https://example.invalid/en.vtt", "name": "English"}, {"ext": "srv3", "url": "https://example.invalid/en.srv3", "name": "English"}],
+    "live_chat": [{"ext": "json", "url": "https://example.invalid/chat"}]
+  },
+  "automatic_captions": {
+    "en": [{"ext": "vtt", "url": "https://example.invalid/a-en.vtt", "name": "English"}],
+    "de": [{"ext": "vtt", "url": "https://example.invalid/a-de.vtt", "name": "German"}]
+  }
+}

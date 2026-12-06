@@ -1,0 +1,11 @@
+{
+  "id": "BigBuckBunny_320x180",
+  "title": "BigBuckBunny_320x180",
+  "extractor": "generic",
+  "extractor_key": "Generic",
+  "webpage_url": "https://archive.example.org/download/BigBuckBunny_320x180.mp4",
+  "url": "https://archive.example.org/download/BigBuckBunny_320x180.mp4",
+  "ext": "mp4",
+  "direct": true,
+  "http_headers": {"User-Agent": "x"}
+}

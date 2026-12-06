@@ -1,0 +1,21 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# Local media / test output — never commit downloaded media
+*.part
+*.ytdl
+/downloads/
+/test-output/
+.embergrab-tmp/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / local settings
+.env
+.claude/settings.local.json

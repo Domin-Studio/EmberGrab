@@ -1,0 +1,15 @@
+{
+  "_type": "playlist",
+  "id": "PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG",
+  "title": "Blender Open Movies",
+  "uploader": "Blender",
+  "webpage_url": "https://www.youtube.com/playlist?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG",
+  "extractor_key": "YoutubeTab",
+  "entries": [
+    {"_type": "url", "ie_key": "Youtube", "id": "aqz-KE-bpKQ", "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "title": "Big Buck Bunny", "duration": 635.0,
+     "thumbnails": [{"url": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg", "width": 480, "height": 360}]},
+    null,
+    {"_type": "url", "ie_key": "Youtube", "id": "x", "url": "javascript:alert(1)", "title": "bad"},
+    {"_type": "url", "ie_key": "Youtube", "id": "eRsGyueVLvQ", "url": "https://www.youtube.com/watch?v=eRsGyueVLvQ", "title": "Sintel", "duration": 888}
+  ]
+}
