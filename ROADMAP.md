@@ -1,6 +1,6 @@
 # Roadmap
 
-Where EmberGrab stands and what's left before the first public release. Last updated 2026-12-07 (first testing pass: 10 of 10 tests passed).
+Where EmberGrab stands and what's left before the first public release. Last updated 2026-12-07 (first testing pass: all 11 tests passed after one fix).
 
 ## Done
 
@@ -24,7 +24,7 @@ Things only checked in screenshots or by automated tests, never by a person clic
 - [x] History tab: search, filters, re-download, clear
 - [x] Settings tab: folders, speed limit, parallel downloads, clipboard on/off, component updates
 - [x] Closing the app mid-download, then reopening (should resume or show as paused)
-- [ ] First run on a clean PC: the setup banner installing yt-dlp, FFmpeg and Deno. The banner shows correctly; the install still needs clicking through
+- [x] First run on a clean PC: the setup banner installs yt-dlp, FFmpeg and Deno, then the link is retried automatically
 
 Write down anything that looks wrong, is confusing or breaks. Each problem gets fixed on its own branch.
 

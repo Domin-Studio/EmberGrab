@@ -20,6 +20,9 @@ First development version. Not released yet.
 - Built-in support for direct links and 18 sites (Experimental), plus a generic extractor.
 - Component installer for yt-dlp, FFmpeg and Deno from official GitHub releases with SHA-256 verification.
 - SSRF protection, safe process launching and safe file naming (see SECURITY.md).
+- Own EmberGrab icon (flame-tipped download arrow) embedded in the exe with version details, so Task Manager shows "EmberGrab".
+- `EMBERGRAB_HOME` portable folder.
+- After the first-run setup, a link that failed because a component was missing is retried automatically.
 - Opt-in live test suite. YouTube and the Internet Archive are verified (Partial).
 
 ### Security

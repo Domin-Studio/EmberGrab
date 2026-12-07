@@ -269,6 +269,7 @@ impl App {
             Event::Components(list) => {
                 self.components = list;
                 self.components_loaded = true;
+                self.retry_after_setup(ctx);
             }
             Event::InstallProgress {
                 component,
@@ -297,6 +298,29 @@ impl App {
             }
             Event::Notice { level, text } => self.toast(ctx, level, text),
             Event::SettingsSaved(s) => self.set_settings_local(*s),
+        }
+    }
+
+    /// A link that failed only because a component was missing is analysed
+    /// again as soon as that component is installed (and setup has finished).
+    fn retry_after_setup(&mut self, ctx: &egui::Context) {
+        use embergrab_core::errors::ErrorKind;
+        use embergrab_engine::tools::Component;
+        if self.installing.is_some() || !self.install_queue.is_empty() {
+            return;
+        }
+        let have = |c: Component| self.components.iter().any(|i| i.component == c && i.installed());
+        let fixed = self.cards.iter().any(|card| match &card.state {
+            CardState::Failed(f) => match f.kind {
+                ErrorKind::MissingEngine => have(Component::YtDlp),
+                ErrorKind::MissingFfmpeg => have(Component::Ffmpeg),
+                ErrorKind::MissingJsRuntime => have(Component::Deno),
+                _ => false,
+            },
+            _ => false,
+        });
+        if fixed {
+            self.submit_field(ctx, true);
         }
     }
 
