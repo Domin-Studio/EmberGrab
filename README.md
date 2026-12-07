@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/embergrab-icon.svg" width="88" alt="EmberGrab logo: a flame-tipped download arrow">
+  <img src="assets/brand/embergrab-icon.svg" width="96" alt="EmberGrab logo: a flame-tipped download arrow">
 </p>
 
 <h1 align="center">EmberGrab</h1>
@@ -10,37 +10,65 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/embergrab-downloads.png" width="760" alt="EmberGrab's Downloads tab: link field, Format and Quality dropdowns, Download button and the current downloads table">
+  <a href="https://github.com/Domin-Studio/EmberGrab/actions/workflows/ci.yml"><img src="https://github.com/Domin-Studio/EmberGrab/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/licence-MIT%20or%20Apache--2.0-blue" alt="MIT or Apache-2.0">
 </p>
 
-> **Status: early development (0.1.0, unreleased).** There are no installers yet — build it from source (see [BUILDING.md](BUILDING.md)). Windows 10/11 is the target platform.
+<p align="center">
+  <img src="docs/images/embergrab-downloads.png" width="780" alt="EmberGrab downloading four Blender open movies at once: Site, Title, Quality, Format and Progress columns, three running in parallel at 40 MB/s and one waiting">
+</p>
+
+## Get EmberGrab
+
+Two downloads are on the [Releases page](https://github.com/Domin-Studio/EmberGrab/releases):
+
+- **Installer** (`EmberGrab-…-setup-x64.exe`): installs for your user, no admin rights needed, with a Start-menu shortcut and an uninstaller.
+- **Portable ZIP** (`EmberGrab-…-portable-x64.zip`): unzip anywhere, even a USB stick or a second drive. Settings, history and components stay in that folder.
+
+> **The first release (0.1.0) is being prepared.** Until it's published, [build EmberGrab from source](#building) — it takes one command.
+
+EmberGrab isn't code-signed yet, so Windows SmartScreen may show *"Windows protected your PC"*. Click **More info → Run anyway**. You can compare the file with `SHA256SUMS.txt` on the release page.
+
+On first start, EmberGrab offers to install the free tools it uses for websites (yt-dlp, FFmpeg and Deno, about 200 MB) with one click.
 
 ## What it does
 
 - **Paste a link → pick Format and Quality → download.** Copy a link anywhere and EmberGrab picks it up when you switch to it.
-- **Video or audio.** MP4, MKV, WebM, MOV, AVI — or MP3, M4A, AAC, Opus, FLAC, WAV, or the original audio stream.
-- **Knows what you'll get before it starts.** EmberGrab plans the exact streams, shows the file type and size, and labels every choice as *No quality loss* or *Will re-encode*. It copies streams whenever it can and only converts when the format you picked requires it.
-- **Subtitles.** Uploaded or auto-generated, as SRT/VTT/ASS files, embedded into the video, or both.
-- **Playlists and batches.** Paste a video that's part of a playlist or YouTube Mix and click *Whole playlist*, then pick the items you want. Each playlist gets its own numbered folder. You can also paste several links at once.
-- **A real download manager.** Queue, pause, resume, cancel, retry (automatic with back-off), reorder, speed limit and parallel downloads.
-- **Reliable recovery.** Interrupted downloads resume from where they stopped (HTTP range resume with validation), survive app restarts, and every finished file is checked with FFprobe before it is moved into place.
-- **Convert files you already have** — right-click a finished download, or drop a media file on the window.
-- **History** with search and filters, and tidy output folders (Videos, Audio, one folder per playlist).
-- **Private.** No telemetry, no accounts, no ads. History and settings stay on your computer.
+- **Video or audio.** MP4, MKV, WebM, MOV, AVI, or MP3, M4A, AAC, Opus, FLAC, WAV and the original audio stream.
+- **Knows what you'll get before it starts.** It plans the exact streams, shows the file type and size, and labels every choice *No quality loss* or *Will re-encode*. It copies streams whenever it can and only converts when the format you picked needs it.
+- **Subtitles**, uploaded or auto-generated, as SRT/VTT/ASS files or embedded in the video.
+- **Playlists, channels and Mixes.** Paste a playlist, a channel or a video from a playlist, click *Whole playlist*, and pick exactly the items you want. Each playlist gets its own numbered folder.
+- **A real download manager.** Queue, parallel downloads, pause, resume, cancel, automatic retry, reorder and a speed limit.
+- **Reliable recovery.** Interrupted downloads continue where they stopped, even after closing the app, and every finished file is checked before it's moved into place.
+- **Convert files you already have.** Right-click a finished download, or drop a media file on the window.
+- **History** with search and filters, plus a warning before you download something twice.
+- **Private.** No telemetry, no accounts, no ads. Everything stays on your computer.
 
-## Supported sites — honestly
+<p align="center">
+  <img src="docs/images/embergrab-playlist.png" width="49%" alt="Choosing 3 of 138 videos from the Blender Studio YouTube channel">
+  <img src="docs/images/embergrab-context-menu.png" width="49%" alt="Finished downloads with the right-click menu: Open, Show in folder, Convert, Copy link, Remove from list">
+</p>
 
-EmberGrab has built-in support for direct media links and for YouTube, Vimeo, Dailymotion, Rumble, Bilibili, TikTok, Instagram, Facebook, X, Reddit, Pinterest, Tumblr, Twitch, SoundCloud, Bandcamp, Internet Archive, Streamable and PeerTube (Framatube). Other sites are tried with a generic extractor.
+## Supported sites (honestly)
 
-**Verified so far:** direct media links (_Tested_), plus **YouTube** (videos, audio, playlists and Mixes) and the **Internet Archive** (_Partial_), last checked on 2026-12-06. All other sites are _Experimental_: recognised and handled, but not yet verified by EmberGrab. Vimeo currently needs an account, so it doesn't work. The app shows the level next to every link, and [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md) has the details and the verification log.
+Every site below was checked with a real download in December 2026. The app shows the support level next to every link.
+
+| Level | Sites |
+|---|---|
+| **Tested**: everything verified | YouTube (videos, Shorts, channels, playlists, Mixes, subtitles), direct media links |
+| **Partial**: real download verified | Dailymotion, Rumble, TikTok, Instagram, Facebook, X (Twitter), Pinterest, Twitch, SoundCloud, Bandcamp, Streamable, PeerTube, Internet Archive |
+| **Experimental**: may not work | Bilibili and Tumblr (both currently refuse downloads), streaming manifests, and any other site (tried with a generic extractor) |
+
+Vimeo and Reddit now require an account, so they're no longer listed. Details, limits and the full verification log are in [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md).
 
 EmberGrab does **not** bypass DRM, paywalls, logins or any other access control. Only download media you have the right to download.
 
 ## How it works
 
-EmberGrab is a native Rust app (egui). Its own engine handles the parts that make downloading pleasant: format planning, the queue, resume and recovery, file validation, duplicate detection, safe file naming and history. Direct links are downloaded by EmberGrab's built-in HTTP downloader.
+EmberGrab is a native Rust app (egui). Its own engine handles what makes downloading pleasant: format planning, the queue, resume and recovery, file validation, duplicate detection, safe file names and history. Direct links are downloaded by its built-in HTTP downloader.
 
-For websites it uses two well-known open-source tools as separate programs, which it installs on first use from their official GitHub releases (SHA-256 verified):
+For websites it runs three well-known open-source tools as separate programs, installed on first use from their official GitHub releases (SHA-256 verified):
 
 | Component | Used for | Licence |
 |---|---|---|
@@ -48,7 +76,7 @@ For websites it uses two well-known open-source tools as separate programs, whic
 | [FFmpeg](https://ffmpeg.org) ([BtbN builds](https://github.com/BtbN/FFmpeg-Builds)) | Merging, conversion and file checks | GPL-3.0 |
 | [Deno](https://github.com/denoland/deno) | JavaScript runtime yt-dlp needs for full YouTube support | MIT |
 
-No Python install is needed, and there are no plugins or extensions: all site support is built in. More in [ARCHITECTURE.md](ARCHITECTURE.md).
+No Python install is needed, and there are no plugins: all site support is built in. Settings → About has a **Check for updates** button; it only links to the new release and never installs anything by itself. More in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Building
 
@@ -58,23 +86,25 @@ cd EmberGrab
 cargo run --release -p embergrab
 ```
 
-Requires the Rust toolchain (1.95 or newer). Full instructions: [BUILDING.md](BUILDING.md).
+Requires Rust 1.95 or newer and the Microsoft C++ Build Tools. Full instructions, including portable mode: [BUILDING.md](BUILDING.md).
 
 ## Documentation
 
 | | |
 |---|---|
-| [BUILDING.md](BUILDING.md) | Build and run from source |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | Project layout, conventions, how to contribute |
+| [BUILDING.md](BUILDING.md) | Build and run from source, portable mode |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Reporting bugs, requesting sites, sending changes |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Project layout and conventions |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the app, engine and external tools fit together |
-| [TESTING.md](TESTING.md) | Test suites and what they cover |
-| [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md) | Sites, support levels and limitations |
+| [TESTING.md](TESTING.md) | Test suites, including the opt-in live site tests |
+| [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md) | Sites, support levels, verification log |
+| [ROADMAP.md](ROADMAP.md) | What's done and what's next |
 | [SECURITY.md](SECURITY.md) | Security model and how to report a vulnerability |
 | [LICENCES.md](LICENCES.md) | Licences of EmberGrab and everything it uses |
 | [CHANGELOG.md](CHANGELOG.md) | Release notes |
 
 ## Licence
 
-EmberGrab is dual-licensed under the [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) licence, at your option. The external components keep their own licences — see [LICENCES.md](LICENCES.md).
+EmberGrab is dual-licensed under the [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) licence, at your option. The external components keep their own licences; see [LICENCES.md](LICENCES.md). The films in the screenshots are Blender Foundation open movies (CC BY).
 
 Made by Domin-Studio.
