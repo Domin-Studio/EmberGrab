@@ -1,0 +1,11 @@
+EmberGrab portable mode
+
+Because this file sits next to embergrab.exe, EmberGrab keeps everything in this
+folder instead of in AppData:
+
+  config\     settings
+  data\       queue, history, logs and the downloaded components
+              (yt-dlp, FFmpeg, Deno)
+  Downloads\  default download folders (you can change them in Settings)
+
+Delete this file to use the normal per-user folders instead.

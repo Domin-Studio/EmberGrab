@@ -20,7 +20,7 @@ pub mod tools;
 pub mod worker;
 pub mod ytdlp_run;
 
-pub use manager::{Command, Event, Level, MoveTo};
+pub use manager::{AppUpdate, Command, Event, Level, MoveTo};
 
 use std::sync::Arc;
 use tokio::sync::mpsc;

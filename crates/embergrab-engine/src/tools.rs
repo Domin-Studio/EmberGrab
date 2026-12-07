@@ -357,6 +357,35 @@ pub async fn latest_version(client: &reqwest::Client, component: Component) -> R
     }
 }
 
+/// EmberGrab's own releases page.
+pub const APP_RELEASES: &str = "https://github.com/Domin-Studio/EmberGrab/releases";
+
+/// The tag of EmberGrab's latest published release, or `None` if there is
+/// none yet. Uses the same `releases/latest` redirect as the components.
+pub async fn latest_app_release(client: &reqwest::Client) -> Result<Option<String>, InstallError> {
+    let resp = client
+        .head(format!("{APP_RELEASES}/latest"))
+        .send()
+        .await
+        .map_err(|e| InstallError::Network(e.to_string()))?;
+    if resp.status() == reqwest::StatusCode::NOT_FOUND {
+        return Ok(None);
+    }
+    let final_url = resp.url().clone();
+    if !allowed_host(&final_url) {
+        return Err(InstallError::Host(final_url.host_str().unwrap_or("").into()));
+    }
+    let tag = final_url
+        .path_segments()
+        .and_then(|mut s| s.next_back())
+        .unwrap_or("");
+    // Without any release GitHub may land on the releases list instead.
+    if tag.is_empty() || tag == "latest" || tag == "releases" {
+        return Ok(None);
+    }
+    Ok(Some(tag.to_string()))
+}
+
 /// Streams `url` to `dest`, hashing as it goes. Returns the hex SHA-256.
 async fn download_file(
     client: &reqwest::Client,

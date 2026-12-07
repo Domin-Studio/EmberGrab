@@ -401,3 +401,247 @@ fn copy_dir(from: &std::path::Path, to: &std::path::Path) {
         }
     }
 }
+
+/// Every built-in site: analyse, plan and download the smallest version of a
+/// public example (the same links yt-dlp's own tests use), then validate it.
+/// A site passes if any of its links works. Prints a table for SUPPORTED-SOURCES.md.
+#[test]
+#[ignore = "contacts real websites; run with --ignored"]
+fn live_all_sites() {
+    let sites: &[(&str, bool, &[&str])] = &[
+        (
+            "dailymotion",
+            false,
+            &[
+                "https://www.dailymotion.com/video/x5kesuj",
+                "https://www.dailymotion.com/video/x2iuewm",
+            ],
+        ),
+        (
+            "rumble",
+            false,
+            &[
+                "https://rumble.com/embed/v5pv5f",
+                "https://rumble.com/embed/vslb7v",
+            ],
+        ),
+        (
+            "bilibili",
+            false,
+            &[
+                "https://www.bilibili.com/video/BV13x41117TL",
+                "https://www.bilibili.com/video/BV1bK411W797",
+            ],
+        ),
+        (
+            "tiktok",
+            false,
+            &[
+                "https://www.tiktok.com/@patroxofficial/video/6742501081818877190",
+                "https://www.tiktok.com/@leenabhushan/video/6748451240264420610",
+            ],
+        ),
+        (
+            "instagram",
+            false,
+            &["https://www.instagram.com/reel/Chunk8-jurw/"],
+        ),
+        (
+            "facebook",
+            false,
+            &[
+                "https://www.facebook.com/video.php?v=274175099429670",
+                "https://www.facebook.com/radiokicksfm/videos/3676516585958356/",
+            ],
+        ),
+        (
+            "x",
+            false,
+            &[
+                "https://twitter.com/captainamerica/status/719944021058060289",
+                "https://twitter.com/starwars/status/665052190608723968",
+            ],
+        ),
+        (
+            "reddit",
+            false,
+            &[
+                "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
+                "https://www.reddit.com/r/aww/comments/90bu6w/heat_index_was_110_degrees_so_we_offered_him_a/",
+            ],
+        ),
+        (
+            "pinterest",
+            false,
+            &[
+                "https://www.pinterest.com/pin/664281013778109217/",
+                "https://www.pinterest.com/pin/1084663891475263837/",
+            ],
+        ),
+        (
+            "tumblr",
+            false,
+            &[
+                "https://maskofthedragon.tumblr.com/post/626907179849564160/mona-talking-in-english",
+                "https://shieldfoss.tumblr.com/post/675519763813908480",
+            ],
+        ),
+        (
+            "twitch",
+            false,
+            &[
+                "https://www.twitch.tv/sergeynixon/clip/StormyThankfulSproutFutureMan",
+                "https://www.twitch.tv/xqc/clip/CulturedAmazingKuduDatSheffy-TiZ_-ixAGYR3y2Uy",
+            ],
+        ),
+        (
+            "soundcloud",
+            true,
+            &["https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy"],
+        ),
+        (
+            "bandcamp",
+            true,
+            &[
+                "https://youtube-dl.bandcamp.com/track/youtube-dl-test-song",
+                "https://benprunty.bandcamp.com/track/lanius-battle",
+            ],
+        ),
+        (
+            "streamable",
+            false,
+            &["https://streamable.com/moo", "https://streamable.com/dnd1"],
+        ),
+        (
+            "peertube_framatube",
+            false,
+            &["https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d"],
+        ),
+        ("youtube", false, &["https://www.youtube.com/shorts/BGQWPY4IigY"]),
+    ];
+    let root = root().join("all-sites");
+    std::fs::create_dir_all(&root).unwrap();
+    let shared = root.parent().unwrap().join("data").join("tools");
+    let paths = AppPaths::with_roots(&root.join("cfg"), &root.join("data"), &root.join("Downloads"));
+    if shared.is_dir() && !paths.tools_dir.exists() {
+        std::fs::create_dir_all(&paths.data_dir).unwrap();
+        copy_dir(&shared, &paths.tools_dir);
+    }
+    let _ = std::fs::remove_dir_all(root.join("Downloads"));
+    let _ = std::fs::remove_file(&paths.db_path);
+    embergrab_engine::settings_file::save(&paths.settings_path, &Settings::default()).unwrap();
+    let mut engine = Engine::start(paths, Arc::new(|| {})).unwrap();
+    let settings = wait_for(&engine, Duration::from_secs(30), |e| match e {
+        Event::Ready { settings, .. } => Some(*settings),
+        _ => None,
+    })
+    .expect("engine ready");
+
+    let mut table = Vec::new();
+    let mut req = 1000;
+    for (site, audio, urls) in sites {
+        let mut outcome = String::from("no link worked");
+        for url in *urls {
+            req += 1;
+            engine.send(Command::Analyse {
+                req,
+                input: (*url).into(),
+                single_item: true,
+            });
+            let analysed = wait_for(&engine, Duration::from_secs(180), |e| match e {
+                Event::Analysed { req: r, result } if r == req => Some(result),
+                _ => None,
+            });
+            let result = match analysed {
+                Some(Ok(r)) => r,
+                Some(Err(f)) => {
+                    outcome = format!(
+                        "analysis: {:?} ({})",
+                        f.kind,
+                        f.detail
+                            .lines()
+                            .last()
+                            .unwrap_or("")
+                            .chars()
+                            .take(120)
+                            .collect::<String>()
+                    );
+                    continue;
+                }
+                None => {
+                    outcome = "analysis timed out".into();
+                    continue;
+                }
+            };
+            if result.source.id != *site {
+                outcome = format!("identified as {} instead", result.source.id);
+                continue;
+            }
+            let Analysis::Media(media) = &result.analysis else {
+                outcome = "got a playlist".into();
+                continue;
+            };
+            let sel = if *audio {
+                Selection {
+                    kind: OutputKind::Audio,
+                    audio_format: AudioFormat::Original,
+                    ..Selection::default()
+                }
+            } else {
+                Selection {
+                    kind: OutputKind::Video,
+                    video_quality: VideoQuality::Smallest,
+                    container: Container::Mkv,
+                    ..Selection::default()
+                }
+            };
+            let plan = match planner::plan(media, &sel) {
+                Ok(p) => p,
+                Err(e) => {
+                    outcome = format!("plan: {e}");
+                    continue;
+                }
+            };
+            let spec = analyze::media_job(&result, media, sel, plan, &settings);
+            engine.send(Command::Enqueue {
+                items: vec![spec],
+                paused: false,
+            });
+            let status = wait_for(&engine, Duration::from_secs(600), |e| match e {
+                Event::JobUpdated { status, .. } if status.state.is_finished() => Some(status),
+                _ => None,
+            });
+            match status {
+                Some(s) if s.state == JobState::Completed => {
+                    let out = s.output.clone().unwrap_or_default();
+                    let size = std::fs::metadata(&out).map(|m| m.len()).unwrap_or(0);
+                    let ext = out.extension().and_then(|e| e.to_str()).unwrap_or("").to_string();
+                    outcome = format!(
+                        "OK ({:.1} MB .{ext}, {} formats offered)",
+                        size as f64 / 1e6,
+                        media.formats.len()
+                    );
+                    let _ = std::fs::remove_file(&out);
+                    break;
+                }
+                Some(s) => {
+                    outcome = format!(
+                        "download: {}",
+                        s.error
+                            .as_ref()
+                            .map(|e| format!("{:?}", e.kind))
+                            .unwrap_or_default()
+                    );
+                }
+                None => outcome = "download timed out".into(),
+            }
+        }
+        eprintln!("[{site}] {outcome}");
+        table.push((site.to_string(), outcome));
+    }
+    engine.shutdown();
+    eprintln!("\n==== All sites ====");
+    for (s, o) in &table {
+        eprintln!("| {s} | {o} |");
+    }
+}

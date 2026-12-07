@@ -90,6 +90,9 @@ pub struct App {
     pub components_loaded: bool,
     pub install_queue: VecDeque<Component>,
     pub installing: Option<(Component, u64, Option<u64>)>,
+    /// Last result of the EmberGrab update check (None = not checked yet).
+    pub app_update: Option<embergrab_engine::AppUpdate>,
+    pub app_update_checking: bool,
     pub toasts: Vec<Toast>,
     pub cards: Vec<Card>,
     pub next_req: u64,
@@ -136,6 +139,8 @@ impl App {
             components_loaded: false,
             install_queue: VecDeque::new(),
             installing: None,
+            app_update: None,
+            app_update_checking: false,
             toasts: Vec::new(),
             cards: Vec::new(),
             next_req: 1,
@@ -298,6 +303,24 @@ impl App {
             }
             Event::Notice { level, text } => self.toast(ctx, level, text),
             Event::SettingsSaved(s) => self.set_settings_local(*s),
+            Event::AppUpdate(u) => {
+                let manual = self.app_update_checking;
+                self.app_update_checking = false;
+                match &u {
+                    embergrab_engine::AppUpdate::Available { version, .. } => self.toast(
+                        ctx,
+                        Level::Info,
+                        format!("EmberGrab {version} is available. See About for the download link."),
+                    ),
+                    embergrab_engine::AppUpdate::Failed(_) if manual => self.toast(
+                        ctx,
+                        Level::Warning,
+                        "Couldn't check for updates. Try again later.".to_string(),
+                    ),
+                    _ => {}
+                }
+                self.app_update = Some(u);
+            }
         }
     }
 

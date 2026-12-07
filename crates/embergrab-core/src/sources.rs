@@ -79,44 +79,33 @@ pub static SOURCES: &[SourceDef] = &[
         "YouTube",
         VideoSharing,
         ["youtube.com", "youtu.be", "youtube-nocookie.com"],
-        Partial,
+        Tested,
         pl = true,
         subs = true,
         js = true,
-        "Public videos, Shorts, playlists and public Mixes. Verified: single video, audio to MP3, playlist items. Private playlists, personal \"My Mix\", members-only and age-restricted videos are not supported."
-    ),
-    src!(
-        "vimeo",
-        "Vimeo",
-        VideoSharing,
-        ["vimeo.com"],
-        Experimental,
-        pl = true,
-        subs = true,
-        js = false,
-        "Vimeo currently requires a logged-in account for most videos (yt-dlp, December 2026), which EmberGrab does not support. Password-protected and paid videos are not supported either."
+        "Public videos, Shorts, playlists and public Mixes. Verified: single video, audio to MP3, playlist items. Private playlists, personal \"My Mix\"Public videos, Shorts, channels, playlists and public Mixes, with subtitles. Private playlists, personal \"My Mix\", members-only and age-restricted videos are not supported."
     ),
     src!(
         "dailymotion",
         "Dailymotion",
         VideoSharing,
         ["dailymotion.com", "dai.ly"],
-        Experimental,
+        Partial,
         pl = true,
         subs = true,
         js = false,
-        "Public videos and playlists."
+        "Public videos and playlists. Verified 2026-12-07: single video download."
     ),
     src!(
         "rumble",
         "Rumble",
         VideoSharing,
         ["rumble.com"],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Public videos."
+        "Public videos. Verified 2026-12-07: single video download."
     ),
     src!(
         "bilibili",
@@ -127,62 +116,51 @@ pub static SOURCES: &[SourceDef] = &[
         pl = true,
         subs = true,
         js = false,
-        "Public videos. Some high qualities require a logged-in account (not supported)."
+        "Public videos. Analysis works, but in December 2026 Bilibili's servers refused downloads from outside China (HTTP 567). Some high qualities need a logged-in account (not supported)."
     ),
     src!(
         "tiktok",
         "TikTok",
         Social,
         ["tiktok.com"],
-        Experimental,
+        Partial,
         pl = false,
         subs = true,
         js = false,
-        "Public videos. Private and region-restricted posts are not supported."
+        "Public videos. Verified 2026-12-07: single video download. Private and region-restricted posts are not supported."
     ),
     src!(
         "instagram",
         "Instagram",
         Social,
         ["instagram.com", "instagr.am"],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Public posts and reels. Many posts require login, which EmberGrab does not support."
+        "Public reels and posts. Verified 2026-12-07: single video download. Posts that need login are not supported."
     ),
     src!(
         "facebook",
         "Facebook",
         Social,
         ["facebook.com", "fb.watch", "fb.com"],
-        Experimental,
+        Partial,
         pl = false,
         subs = true,
         js = false,
-        "Public videos and reels only."
+        "Public videos and reels. Verified 2026-12-07: single video download."
     ),
     src!(
         "x",
         "X (Twitter)",
         Social,
         ["x.com", "twitter.com"],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Public posts with video. Protected accounts are not supported."
-    ),
-    src!(
-        "reddit",
-        "Reddit",
-        Social,
-        ["reddit.com", "redd.it"],
-        Experimental,
-        pl = false,
-        subs = false,
-        js = false,
-        "Public posts with hosted video (v.redd.it)."
+        "Public posts with video. Verified 2026-12-07: single video download. Protected accounts are not supported."
     ),
     src!(
         "pinterest",
@@ -196,11 +174,11 @@ pub static SOURCES: &[SourceDef] = &[
             "pinterest.fr",
             "pinterest.ca"
         ],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Public video pins."
+        "Public video pins. Verified 2026-12-07: single video download."
     ),
     src!(
         "tumblr",
@@ -211,40 +189,40 @@ pub static SOURCES: &[SourceDef] = &[
         pl = false,
         subs = false,
         js = false,
-        "Public posts with video."
+        "Public posts with video. In December 2026 Tumblr refused requests from EmberGrab (HTTP 403), so this may not work."
     ),
     src!(
         "twitch",
         "Twitch",
         Streaming,
         ["twitch.tv"],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Clips and past broadcasts (VODs) that are publicly available. Live streams and subscriber-only VODs are not supported."
+        "Public clips and past broadcasts. Verified 2026-12-07: single video download. Live streams and subscriber-only VODs are not supported."
     ),
     src!(
         "soundcloud",
         "SoundCloud",
         Audio,
         ["soundcloud.com"],
-        Experimental,
+        Partial,
         pl = true,
         subs = false,
         js = false,
-        "Tracks the artist has made available for streaming. Go+ (paid) tracks are not supported."
+        "Tracks available for streaming. Verified 2026-12-07: track download. Go+ (paid) tracks are not supported."
     ),
     src!(
         "bandcamp",
         "Bandcamp",
         Audio,
         ["bandcamp.com"],
-        Experimental,
+        Partial,
         pl = true,
         subs = false,
         js = false,
-        "Freely streamable tracks (128 kbps MP3 stream). Purchased high-quality files must be downloaded from Bandcamp."
+        "Tracks and albums the artist streams publicly. Verified 2026-12-07: track download."
     ),
     src!(
         "archive",
@@ -262,22 +240,22 @@ pub static SOURCES: &[SourceDef] = &[
         "Streamable",
         VideoSharing,
         ["streamable.com"],
-        Experimental,
+        Partial,
         pl = false,
         subs = false,
         js = false,
-        "Public videos."
+        "Public videos. Verified 2026-12-07: single video download."
     ),
     src!(
         "peertube_framatube",
         "PeerTube (Framatube)",
         VideoSharing,
         ["framatube.org"],
-        Experimental,
+        Partial,
         pl = true,
         subs = true,
         js = false,
-        "Public videos on this instance; other PeerTube instances are handled as Generic."
+        "Public videos. Verified 2026-12-07: single video download. Other PeerTube instances are handled as Generic."
     ),
 ];
 
@@ -377,9 +355,6 @@ pub fn is_playlist_url(url: &Url) -> bool {
                 || path.starts_with("/channel/")
                 || path.starts_with("/c/")
         }
-        SourceMatch::Known(d) if d.id == "vimeo" => {
-            url.path().starts_with("/showcase/") || url.path().starts_with("/album/")
-        }
         SourceMatch::Known(d) if d.id == "soundcloud" => url.path().contains("/sets/"),
         SourceMatch::Known(d) if d.id == "bandcamp" => url.path().starts_with("/album/"),
         SourceMatch::Known(d) if d.id == "dailymotion" => url.path().starts_with("/playlist/"),
@@ -428,10 +403,6 @@ pub fn media_key(url: &Url) -> Option<String> {
     };
     match def.id {
         "youtube" => youtube_id(url).map(|id| format!("youtube:{id}")),
-        "vimeo" => url
-            .path_segments()?
-            .find(|s| !s.is_empty() && s.chars().all(|c| c.is_ascii_digit()))
-            .map(|id| format!("vimeo:{id}")),
         _ => None,
     }
 }
@@ -483,7 +454,6 @@ mod tests {
         assert_eq!(identify(&u("https://vm.tiktok.com/ZM123/")).id(), "tiktok");
         assert_eq!(identify(&u("https://twitter.com/a/status/1")).id(), "x");
         assert_eq!(identify(&u("https://clips.twitch.tv/Abc")).id(), "twitch");
-        assert_eq!(identify(&u("https://v.redd.it/abc")).id(), "reddit");
         assert_eq!(
             identify(&u("https://artist.bandcamp.com/track/x")).id(),
             "bandcamp"
@@ -536,10 +506,8 @@ mod tests {
             assert_eq!(media_key(&u(s)).as_deref(), Some("youtube:dQw4w9WgXcQ"), "{s}");
         }
         assert_eq!(youtube_id(&u("https://www.youtube.com/watch?v=bad")), None);
-        assert_eq!(
-            media_key(&u("https://vimeo.com/76979871")).as_deref(),
-            Some("vimeo:76979871")
-        );
+        // Sites that need an account (Vimeo, Reddit) are not built in.
+        assert_eq!(identify(&u("https://vimeo.com/76979871")).id(), "generic");
     }
 
     #[test]

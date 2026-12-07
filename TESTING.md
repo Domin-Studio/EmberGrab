@@ -23,6 +23,7 @@ cargo test -p embergrab-engine --test live_sites -- --ignored --nocapture
 ```
 
 - `live_sites` installs yt-dlp and Deno with EmberGrab's own installer, then downloads a YouTube video (smallest quality, MKV), YouTube audio (MP3) and an Internet Archive video. All of these are Blender open movies (CC BY).
+- `live_all_sites` downloads the smallest version of a public example for every built-in site (the links yt-dlp's own tests use), validates it and deletes it, then prints a results table.
 - `live_playlists` checks a video link inside a playlist: the playlist is offered, a private playlist gets a clear message, and a Mix becomes the public Mix whose first two items download into a numbered playlist folder.
 
 Everything goes to `test-output/live/` (git-ignored), or to `$EMBERGRAB_LIVE_DIR`. Record the results in the verification log in [SUPPORTED-SOURCES.md](SUPPORTED-SOURCES.md).

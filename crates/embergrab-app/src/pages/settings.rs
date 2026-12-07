@@ -300,8 +300,8 @@ impl App {
             changed |= toggle_row(
                 ui,
                 &mut s.check_component_updates,
-                "Check for component updates on startup",
-                "Asks GitHub for the latest yt-dlp, FFmpeg and Deno versions. Nothing is installed without your click.",
+                "Check for updates on startup",
+                "Asks GitHub for the latest EmberGrab, yt-dlp, FFmpeg and Deno versions. Nothing is installed without your click.",
             );
             ui.add_space(4.0);
             widgets::notice(
@@ -466,6 +466,15 @@ impl App {
                 );
             });
             ui.add_space(6.0);
+            if let Some(home) = embergrab_engine::paths::portable_home() {
+                ui.label(small_muted(format!(
+                    "Portable mode: settings, data and components are kept in {}",
+                    home.display()
+                )));
+                ui.add_space(4.0);
+            }
+            self.update_row(ui);
+            ui.add_space(6.0);
             ui.horizontal(|ui| {
                 if widgets::button(ui, ph::FILE_TEXT, "Open logs").clicked() {
                     crate::app::open_path(&logs);
@@ -474,6 +483,46 @@ impl App {
                     crate::app::open_path(&data);
                 }
             });
+        });
+    }
+
+    /// "Check for updates" button and the result of the last check.
+    fn update_row(&mut self, ui: &mut Ui) {
+        use embergrab_engine::AppUpdate;
+        ui.horizontal(|ui| {
+            let label = if self.app_update_checking {
+                "Checking…"
+            } else {
+                "Check for updates"
+            };
+            if ui
+                .add_enabled(
+                    !self.app_update_checking,
+                    egui::Button::new(format!("{} {label}", ph::ARROWS_CLOCKWISE)),
+                )
+                .clicked()
+            {
+                self.app_update_checking = true;
+                self.send(Command::CheckAppUpdate);
+            }
+            match &self.app_update {
+                Some(AppUpdate::Available { version, url }) => {
+                    ui.label(
+                        RichText::new(format!("EmberGrab {version} is available.")).color(theme::ORANGE),
+                    );
+                    ui.hyperlink_to("Download", url);
+                }
+                Some(AppUpdate::UpToDate) => {
+                    ui.label(small_muted("You have the latest version."));
+                }
+                Some(AppUpdate::NoReleases) => {
+                    ui.label(small_muted("No releases have been published yet."));
+                }
+                Some(AppUpdate::Failed(_)) => {
+                    ui.label(small_muted("Couldn't reach GitHub."));
+                }
+                None => {}
+            }
         });
     }
 }

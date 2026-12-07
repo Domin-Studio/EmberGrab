@@ -9,4 +9,5 @@ pub mod settings;
 pub mod sources;
 pub mod units;
 pub mod url_policy;
+pub mod version;
 pub mod ytdlp;
