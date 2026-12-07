@@ -1,6 +1,6 @@
 # Roadmap
 
-Where EmberGrab stands and what's left before the first public release. Last updated 2026-12-07. Sections 1–4 are done, apart from the two steps that need the owner's approval (marked 🔒).
+Where EmberGrab stands and what's left before the first public release. Last updated 2026-12-07. Sections 1–4 are done. Next: the items under Later.
 
 ## Done
 
@@ -42,13 +42,13 @@ Things only checked in screenshots or by automated tests, never by a person clic
 - [x] README and release notes explain the SmartScreen warning (code signing needs a paid certificate; see Later)
 - [x] "Check for updates" in About, plus an optional check on startup (links to the release, never installs)
 - [x] README with new screenshots: parallel downloads, playlist picker, right-click menu
-- [ ] 🔒 Date the changelog, tag `v0.1.0`, review the draft release and publish it (needs your approval)
+- [x] Changelog dated and `v0.1.0` tagged; the draft release is waiting for the owner to publish it
 
 ## 4. Housekeeping ✓
 
 - [x] `chrono` (unmaintained) replaced. The 3 remaining audit warnings (`zbus` family) only come from the UI library's Linux accessibility backend and aren't part of the Windows app
 - [x] CONTRIBUTING.md, bug-report and site-request issue forms, pull request template
-- [ ] 🔒 Turn on branch protection for `main` so changes go through pull requests with green CI (a repository setting; needs your approval)
+- [x] Branch protection on `main`: changes go through pull requests with green CI
 
 ## Later (after 0.1.0)
 

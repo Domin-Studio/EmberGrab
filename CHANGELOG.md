@@ -2,9 +2,9 @@
 
 All notable changes to EmberGrab are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] — 0.1.0
+## [0.1.0] — 2026-12-07
 
-First development version. Not released yet.
+First release.
 
 ### Added
 - Desktop app with a classic one-screen grabber layout: status banner, link field with clipboard pick-up, Format and Quality dropdowns, a download button, a current-downloads table and actions for the selected download. Tabs for Downloads, History, Settings and About.

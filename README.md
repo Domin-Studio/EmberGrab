@@ -26,7 +26,7 @@ Two downloads are on the [Releases page](https://github.com/Domin-Studio/EmberGr
 - **Installer** (`EmberGrab-…-setup-x64.exe`): installs for your user, no admin rights needed, with a Start-menu shortcut and an uninstaller.
 - **Portable ZIP** (`EmberGrab-…-portable-x64.zip`): unzip anywhere, even a USB stick or a second drive. Settings, history and components stay in that folder.
 
-> **The first release (0.1.0) is being prepared.** Until it's published, [build EmberGrab from source](#building) — it takes one command.
+> If the Releases page doesn't list a version yet, [build EmberGrab from source](#building). It takes one command.
 
 EmberGrab isn't code-signed yet, so Windows SmartScreen may show *"Windows protected your PC"*. Click **More info → Run anyway**. You can compare the file with `SHA256SUMS.txt` on the release page.
 
