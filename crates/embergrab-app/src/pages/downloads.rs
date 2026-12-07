@@ -481,9 +481,7 @@ impl App {
             if let Some(h) = &r.already_downloaded
                 && self.settings.warn_duplicates
             {
-                let when = chrono::DateTime::from_timestamp(h.finished_at, 0)
-                    .map(|d| d.with_timezone(&chrono::Local).format("%d %b %Y").to_string())
-                    .unwrap_or_default();
+                let when = crate::app::local_time(h.finished_at, "%d %b %Y");
                 ui.label(
                     RichText::new(format!(
                         "{}  You downloaded this on {when}. Downloading again saves a new copy.",

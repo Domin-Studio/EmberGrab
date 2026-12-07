@@ -1,0 +1,34 @@
+name: Site request
+description: Ask for a website to be supported or fixed
+labels: ["site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        EmberGrab only supports media that is publicly available, **without an account** and **without bypassing DRM, paywalls or other access controls**. Requests that need either will be closed.
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      placeholder: "example.com"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Example link
+      description: A public link that should work, ideally to openly licensed content.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens now?
+      description: The message EmberGrab shows, or "not supported".
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: The media can be watched without logging in, and isn't behind a paywall or DRM.
+          required: true

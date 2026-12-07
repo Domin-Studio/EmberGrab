@@ -19,3 +19,4 @@ desktop.ini
 # Secrets / local settings
 .env
 .claude/settings.local.json
+/dist/

@@ -53,7 +53,7 @@ Settings → About has buttons that open the logs and data folders. Set `EMBERGR
 
 ## Portable mode
 
-Set `EMBERGRAB_HOME` to a folder, and EmberGrab keeps its settings, data, components and downloads there instead of in AppData:
+Put an empty file named `portable.txt` (or `portable`) next to `embergrab.exe`, and EmberGrab keeps its settings, data, components and downloads in that folder instead of in AppData. The portable ZIP on the Releases page already contains it. Alternatively, set `EMBERGRAB_HOME` to any folder:
 
 ```powershell
 $env:EMBERGRAB_HOME = "D:\EmberGrab-portable"
@@ -63,3 +63,13 @@ $env:EMBERGRAB_HOME = "D:\EmberGrab-portable"
 ## Using system-wide tools
 
 If `yt-dlp`, `ffmpeg`/`ffprobe` or `deno` are already on your `PATH`, EmberGrab finds and uses them, and Settings shows them as *system*. Components installed by EmberGrab take priority over those on `PATH`.
+
+## Packaging
+
+The [release workflow](.github/workflows/release.yml) builds the portable ZIP and the installer ([`packaging/windows/embergrab.iss`](packaging/windows/embergrab.iss), Inno Setup 6) on every `v*` tag and creates a **draft** GitHub Release with `SHA256SUMS.txt`. To build the installer locally, install Inno Setup 6 and run:
+
+```powershell
+cargo build --release -p embergrab
+$ico = Get-ChildItem target\release\build -Recurse -Filter embergrab.ico | Select-Object -First 1
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DIconFile=$($ico.FullName)" packaging\windows\embergrab.iss
+```

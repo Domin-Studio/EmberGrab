@@ -22,16 +22,12 @@ pub struct AppPaths {
 impl AppPaths {
     /// Resolves the standard per-user directories.
     ///
-    /// If `EMBERGRAB_HOME` is set, everything (settings, data, components and
-    /// downloads) lives under that folder instead (portable mode).
+    /// Portable mode: if `EMBERGRAB_HOME` is set, or a file named `portable`
+    /// (or `portable.txt`) sits next to `embergrab.exe`, everything (settings,
+    /// data, components and downloads) lives in that folder instead.
     pub fn standard() -> std::io::Result<Self> {
-        if let Some(home) = std::env::var_os("EMBERGRAB_HOME").filter(|h| !h.is_empty()) {
-            let home = Path::new(&home);
-            return Ok(Self::with_roots(
-                &home.join("config"),
-                &home.join("data"),
-                &home.join("Downloads"),
-            ));
+        if let Some(home) = portable_home() {
+            return Ok(Self::portable(&home));
         }
         let proj = directories::ProjectDirs::from("com", "Domin-Studio", "EmberGrab")
             .ok_or_else(|| std::io::Error::other("could not determine the user profile directory"))?;
@@ -43,6 +39,11 @@ impl AppPaths {
             proj.data_local_dir(),
             &downloads,
         ))
+    }
+
+    /// Everything under one folder: `config/`, `data/` and `Downloads/`.
+    pub fn portable(home: &Path) -> Self {
+        Self::with_roots(&home.join("config"), &home.join("data"), &home.join("Downloads"))
     }
 
     /// Paths under explicit roots (used by tests and portable setups).
@@ -109,4 +110,37 @@ pub fn hide_dir(path: &Path) {
     }
     #[cfg(not(windows))]
     let _ = path;
+}
+
+/// The portable folder, if portable mode is on (see [`AppPaths::standard`]).
+pub fn portable_home() -> Option<PathBuf> {
+    if let Some(home) = std::env::var_os("EMBERGRAB_HOME").filter(|h| !h.is_empty()) {
+        return Some(PathBuf::from(home));
+    }
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    has_portable_marker(dir).then(|| dir.to_path_buf())
+}
+
+/// True if `dir` contains a `portable` or `portable.txt` marker file.
+pub fn has_portable_marker(dir: &Path) -> bool {
+    ["portable", "portable.txt"].iter().any(|m| dir.join(m).is_file())
+}
+
+#[cfg(test)]
+mod portable_tests {
+    #![allow(clippy::unwrap_used)]
+    use super::*;
+
+    #[test]
+    fn portable_layout_and_marker() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(!has_portable_marker(dir.path()));
+        std::fs::write(dir.path().join("portable.txt"), "").unwrap();
+        assert!(has_portable_marker(dir.path()));
+        let p = AppPaths::portable(dir.path());
+        assert_eq!(p.settings_path, dir.path().join("config").join("settings.json"));
+        assert_eq!(p.tools_dir, dir.path().join("data").join("tools"));
+        assert_eq!(p.downloads_dir, dir.path().join("Downloads"));
+    }
 }

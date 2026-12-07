@@ -234,7 +234,7 @@ fn classify_text(t: &str) -> ErrorKind {
         FormatUnavailable
     } else if has(&["http error 429", "too many requests", "rate-limit", "rate limit"]) {
         RateLimited
-    } else if has(&["http error 403", "forbidden"]) {
+    } else if has(&["http error 403", "forbidden", "http error 567"]) {
         Forbidden
     } else if has(&[
         "video unavailable",
@@ -340,6 +340,10 @@ mod tests {
         assert_eq!(
             k("ERROR: [youtube] abc: Private video. Sign in if you've been granted access"),
             ErrorKind::Private,
+        );
+        assert_eq!(
+            k("ERROR: [download] Got error: HTTP Error 567: Unknown Status. Giving up after 10 retries"),
+            ErrorKind::Forbidden
         );
         assert_eq!(
             k("ERROR: [youtube:tab] PLabc: YouTube said: The playlist does not exist."),

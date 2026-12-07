@@ -144,13 +144,7 @@ impl App {
                                             )
                                             .truncate(),
                                         );
-                                        let when = chrono::DateTime::from_timestamp(e.finished_at, 0)
-                                            .map(|d| {
-                                                d.with_timezone(&chrono::Local)
-                                                    .format("%d %b %Y, %H:%M")
-                                                    .to_string()
-                                            })
-                                            .unwrap_or_default();
+                                        let when = crate::app::local_time(e.finished_at, "%d %b %Y, %H:%M");
                                         let mut meta = vec![e.source.clone(), e.format.clone(), when];
                                         if let Some(s) = e.file_size {
                                             meta.push(format_bytes(s));

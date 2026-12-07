@@ -90,6 +90,9 @@ pub struct App {
     pub components_loaded: bool,
     pub install_queue: VecDeque<Component>,
     pub installing: Option<(Component, u64, Option<u64>)>,
+    /// Last result of the EmberGrab update check (None = not checked yet).
+    pub app_update: Option<embergrab_engine::AppUpdate>,
+    pub app_update_checking: bool,
     pub toasts: Vec<Toast>,
     pub cards: Vec<Card>,
     pub next_req: u64,
@@ -136,6 +139,8 @@ impl App {
             components_loaded: false,
             install_queue: VecDeque::new(),
             installing: None,
+            app_update: None,
+            app_update_checking: false,
             toasts: Vec::new(),
             cards: Vec::new(),
             next_req: 1,
@@ -298,6 +303,24 @@ impl App {
             }
             Event::Notice { level, text } => self.toast(ctx, level, text),
             Event::SettingsSaved(s) => self.set_settings_local(*s),
+            Event::AppUpdate(u) => {
+                let manual = self.app_update_checking;
+                self.app_update_checking = false;
+                match &u {
+                    embergrab_engine::AppUpdate::Available { version, .. } => self.toast(
+                        ctx,
+                        Level::Info,
+                        format!("EmberGrab {version} is available. See About for the download link."),
+                    ),
+                    embergrab_engine::AppUpdate::Failed(_) if manual => self.toast(
+                        ctx,
+                        Level::Warning,
+                        "Couldn't check for updates. Try again later.".to_string(),
+                    ),
+                    _ => {}
+                }
+                self.app_update = Some(u);
+            }
         }
     }
 
@@ -524,16 +547,13 @@ impl App {
     }
 
     pub fn history_filter(&self) -> HistoryFilter {
-        let now = chrono::Local::now();
+        let now = jiff::ZonedDateTime::now();
+        let secs = now.timestamp().as_second();
         let since = match self.history.since {
             Since::Any => None,
-            Since::Today => now
-                .date_naive()
-                .and_hms_opt(0, 0, 0)
-                .and_then(|d| d.and_local_timezone(chrono::Local).single())
-                .map(|d| d.timestamp()),
-            Since::Week => Some(now.timestamp() - 7 * 86_400),
-            Since::Month => Some(now.timestamp() - 30 * 86_400),
+            Since::Today => now.start_of_day().ok().map(|d| d.timestamp().as_second()),
+            Since::Week => Some(secs - 7 * 86_400),
+            Since::Month => Some(secs - 30 * 86_400),
         };
         HistoryFilter {
             text: self.history.text.trim().to_string(),
@@ -1026,4 +1046,15 @@ pub fn reveal_path(path: &std::path::Path) {
     {
         let _ = path;
     }
+}
+
+/// A Unix timestamp as local date/time text (empty if out of range).
+pub fn local_time(ts: i64, format: &str) -> String {
+    jiff::Timestamp::from_second(ts)
+        .map(|t| {
+            t.to_zoned_datetime(jiff::tz::TimeZone::system())
+                .strftime(format)
+                .to_string()
+        })
+        .unwrap_or_default()
 }

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in EmberGrab doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't include private links or personal information.
+        Security problems go through **Security → Report a vulnerability** instead.
+  - type: input
+    id: version
+    attributes:
+      label: EmberGrab version
+      description: Settings → About
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (if public)
+      description: The video or playlist link you used, if it's public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Include the exact message shown.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Settings → About → Open logs. Paste the relevant lines, with anything private removed.
+      render: text

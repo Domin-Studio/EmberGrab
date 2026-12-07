@@ -70,6 +70,8 @@ pub enum Command {
     RefreshComponents {
         check_latest: bool,
     },
+    /// Looks for a newer EmberGrab release (never installs anything).
+    CheckAppUpdate,
     InstallComponent(Component),
     CancelInstall,
     Thumbnail(String),
@@ -128,6 +130,21 @@ pub enum Event {
         text: String,
     },
     SettingsSaved(Box<Settings>),
+    AppUpdate(AppUpdate),
+}
+
+/// Result of [`Command::CheckAppUpdate`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum AppUpdate {
+    /// A newer release exists: its tag and download page.
+    Available {
+        version: String,
+        url: String,
+    },
+    UpToDate,
+    /// No release has been published yet.
+    NoReleases,
+    Failed(String),
 }
 
 /// Delivers events to the UI and wakes it.
@@ -324,6 +341,9 @@ impl Manager {
             interrupted,
         });
         self.refresh_components(self.settings.check_component_updates);
+        if self.settings.check_component_updates {
+            self.check_app_update();
+        }
         {
             let dir = self.paths.thumb_cache_dir.clone();
             tokio::task::spawn_blocking(move || thumbs::prune(&dir, Duration::from_secs(30 * 24 * 3600)));
@@ -427,6 +447,7 @@ impl Manager {
             } => self.convert(input, target, output_dir),
             Command::SetSettings(s) => self.set_settings(*s),
             Command::RefreshComponents { check_latest } => self.refresh_components(check_latest),
+            Command::CheckAppUpdate => self.check_app_update(),
             Command::InstallComponent(c) => self.install(c),
             Command::CancelInstall => {
                 if let Some((_, c)) = &self.install {
@@ -893,6 +914,27 @@ impl Manager {
                 .notice(Level::Error, format!("Settings couldn't be saved: {e}")),
         }
         self.schedule();
+    }
+
+    fn check_app_update(&self) {
+        let client = self.client.clone();
+        let sink = self.sink.clone();
+        tokio::spawn(async move {
+            let current = env!("CARGO_PKG_VERSION");
+            let result = match tools::latest_app_release(&client).await {
+                Ok(Some(tag)) if embergrab_core::version::is_newer(&tag, current) => AppUpdate::Available {
+                    url: format!("{}/tag/{tag}", tools::APP_RELEASES),
+                    version: tag.trim_start_matches('v').to_string(),
+                },
+                Ok(Some(_)) => AppUpdate::UpToDate,
+                Ok(None) => AppUpdate::NoReleases,
+                Err(e) => {
+                    tracing::info!("EmberGrab update check failed: {e}");
+                    AppUpdate::Failed(e.to_string())
+                }
+            };
+            sink.send(Event::AppUpdate(result));
+        });
     }
 
     fn refresh_components(&self, check_latest: bool) {
