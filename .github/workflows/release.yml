@@ -66,9 +66,11 @@ jobs:
         shell: pwsh
         run: |
           Set-Location dist
-          Get-ChildItem -File | Where-Object Name -ne SHA256SUMS.txt | ForEach-Object {
+          # LF line endings, so `sha256sum -c SHA256SUMS.txt` works everywhere.
+          $lines = Get-ChildItem -File | Where-Object Name -ne SHA256SUMS.txt | ForEach-Object {
             "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name
-          } | Out-File -Encoding ascii SHA256SUMS.txt
+          }
+          [System.IO.File]::WriteAllText("$PWD/SHA256SUMS.txt", (($lines -join "`n") + "`n"))
           Get-Content SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v4
