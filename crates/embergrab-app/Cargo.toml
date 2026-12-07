@@ -25,7 +25,7 @@ arboard = { version = "3", default-features = false }
 rfd = { version = "0.15", default-features = false }
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "std"] }
 tracing-appender = "0.2"
-chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+jiff = "1.1"
 
 [lints]
 workspace = true
