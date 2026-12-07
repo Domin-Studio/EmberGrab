@@ -11,8 +11,8 @@ mod widgets;
 use eframe::egui;
 use embergrab_engine::paths::AppPaths;
 
-pub const ICON_SVG: &[u8] = include_bytes!("../../../assets/brand/ember-icon.svg");
-pub const MARK_SVG: &[u8] = include_bytes!("../../../assets/brand/ember-mark.svg");
+pub const ICON_SVG: &[u8] = include_bytes!("../../../assets/brand/embergrab-icon.svg");
+pub const MARK_SVG: &[u8] = include_bytes!("../../../assets/brand/embergrab-mark.svg");
 
 /// Rasterises a bundled SVG into a texture.
 pub fn load_svg_texture(

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/ember-icon.svg" width="88" alt="EmberGrab flame logo">
+  <img src="assets/brand/embergrab-icon.svg" width="88" alt="EmberGrab logo: a flame-tipped download arrow">
 </p>
 
 <h1 align="center">EmberGrab</h1>

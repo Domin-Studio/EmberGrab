@@ -51,6 +51,15 @@ cargo build --release -p embergrab
 
 Settings → About has buttons that open the logs and data folders. Set `EMBERGRAB_LOG=debug` before starting the app for more detailed logs.
 
+## Portable mode
+
+Set `EMBERGRAB_HOME` to a folder, and EmberGrab keeps its settings, data, components and downloads there instead of in AppData:
+
+```powershell
+$env:EMBERGRAB_HOME = "D:\EmberGrab-portable"
+.\target\release\embergrab.exe
+```
+
 ## Using system-wide tools
 
 If `yt-dlp`, `ffmpeg`/`ffprobe` or `deno` are already on your `PATH`, EmberGrab finds and uses them, and Settings shows them as *system*. Components installed by EmberGrab take priority over those on `PATH`.

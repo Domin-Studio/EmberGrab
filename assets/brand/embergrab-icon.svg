@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>EmberGrab</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#2A0603"/>
+      <stop offset="1" stop-color="#070101"/>
+    </radialGradient>
+    <linearGradient id="ember" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="900">
+      <stop offset="0" stop-color="#FBB91A"/>
+      <stop offset="0.5" stop-color="#EE6A1C"/>
+      <stop offset="1" stop-color="#D4122E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <g transform="translate(512 512) scale(1.12) translate(-512 -533)">
+  <!-- flame-tipped download arrow -->
+  <path fill="url(#ember)" d="M432,590 L432,470 C432,400 462,352 466,286 C512,328 520,380 508,428 C548,362 566,282 534,168 C612,234 652,330 620,428 C606,468 592,486 592,516 L592,590 L712,590 L512,792 L312,590 Z"/>
+  <!-- tray -->
+  <rect x="292" y="838" width="440" height="60" rx="30" fill="url(#ember)"/>
+  </g>
+</svg>

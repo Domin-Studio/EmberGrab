@@ -2,7 +2,7 @@
 
 ## EmberGrab
 
-EmberGrab's own source code is dual-licensed under the **MIT** ([LICENSE-MIT](LICENSE-MIT)) or **Apache-2.0** ([LICENSE-APACHE](LICENSE-APACHE)) licence, at your option. The EmberGrab name and flame logo (`assets/brand/`) belong to Domin-Studio.
+EmberGrab's own source code is dual-licensed under the **MIT** ([LICENSE-MIT](LICENSE-MIT)) or **Apache-2.0** ([LICENSE-APACHE](LICENSE-APACHE)) licence, at your option. The EmberGrab name and logo (`assets/brand/`) belong to Domin-Studio.
 
 ## External components (separate programs)
 

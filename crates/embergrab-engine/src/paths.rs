@@ -21,7 +21,18 @@ pub struct AppPaths {
 
 impl AppPaths {
     /// Resolves the standard per-user directories.
+    ///
+    /// If `EMBERGRAB_HOME` is set, everything (settings, data, components and
+    /// downloads) lives under that folder instead (portable mode).
     pub fn standard() -> std::io::Result<Self> {
+        if let Some(home) = std::env::var_os("EMBERGRAB_HOME").filter(|h| !h.is_empty()) {
+            let home = Path::new(&home);
+            return Ok(Self::with_roots(
+                &home.join("config"),
+                &home.join("data"),
+                &home.join("Downloads"),
+            ));
+        }
         let proj = directories::ProjectDirs::from("com", "Domin-Studio", "EmberGrab")
             .ok_or_else(|| std::io::Error::other("could not determine the user profile directory"))?;
         let downloads = directories::UserDirs::new()
